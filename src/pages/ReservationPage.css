@@ -1,0 +1,265 @@
+/* ==========================================================================
+   The Royal Kitchen — Table Reservation Page Styles
+   ========================================================================== */
+
+.reservation-layout {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.reservation-card {
+  background-color: var(--color-ivory);
+  border: 1px solid rgba(184, 146, 74, 0.34);
+  padding: clamp(1.75rem, 4vw, 3rem);
+  box-shadow: var(--shadow-card);
+}
+
+.reservation-card__header {
+  margin-bottom: 2rem;
+  padding-bottom: 1.35rem;
+  border-bottom: 1px solid rgba(184, 146, 74, 0.24);
+}
+
+.reservation-card__header h2 {
+  font-size: 2.2rem;
+  margin-top: 0.45rem;
+}
+
+/* Time Slot Selector */
+.slot-section {
+  margin-top: 0.35rem;
+}
+
+.slot-group-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-walnut-muted);
+  margin: 0.85rem 0 0.5rem;
+}
+
+.slot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 0.55rem;
+}
+
+.slot-btn {
+  padding: 0.6rem 0.5rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  background-color: var(--color-white);
+  border: 1px solid rgba(92, 70, 56, 0.22);
+  color: var(--color-espresso);
+  border-radius: var(--radius-xs);
+  transition: all var(--transition-fast);
+  text-align: center;
+}
+
+.slot-btn:hover {
+  border-color: var(--color-gold);
+  background-color: var(--color-gold-pale);
+}
+
+.slot-btn--active {
+  background-color: var(--color-espresso);
+  color: var(--color-gold-light);
+  border-color: var(--color-espresso);
+}
+
+/* Guest Stepper */
+.guest-stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(92, 70, 56, 0.24);
+  background-color: var(--color-white);
+  width: 100%;
+  justify-content: space-between;
+}
+
+.guest-stepper button {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-espresso);
+  font-size: 1.25rem;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.guest-stepper button:hover:not(:disabled) {
+  background-color: var(--color-gold-pale);
+  color: var(--color-mahogany);
+}
+
+.guest-stepper button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.guest-stepper__value {
+  font-weight: 600;
+  color: var(--color-espresso);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+/* Side Concierge Summary */
+.concierge-card {
+  background-color: var(--color-mahogany);
+  color: var(--color-cream);
+  border: 1px solid var(--color-gold);
+  padding: 2.25rem;
+  position: sticky;
+  top: 98px;
+  box-shadow: var(--shadow-elevated);
+}
+
+.concierge-card h3 {
+  color: var(--color-cream);
+  font-size: 1.75rem;
+  margin-bottom: 0.35rem;
+}
+
+.concierge-card__subtitle {
+  color: rgba(249, 245, 236, 0.68);
+  font-size: 0.88rem;
+  margin-bottom: 1.5rem;
+}
+
+.concierge-summary {
+  background-color: rgba(249, 245, 236, 0.05);
+  border: 1px solid rgba(216, 193, 142, 0.25);
+  padding: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.concierge-summary__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px dashed rgba(216, 193, 142, 0.16);
+  font-size: 0.88rem;
+}
+
+.concierge-summary__row:last-child {
+  border-bottom: none;
+}
+
+.concierge-summary__row span:first-child {
+  color: rgba(249, 245, 236, 0.64);
+}
+
+.concierge-summary__row strong {
+  color: var(--color-gold-light);
+  font-weight: 500;
+  text-align: right;
+}
+
+.concierge-perk {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  font-size: 0.86rem;
+  color: rgba(249, 245, 236, 0.78);
+  line-height: 1.55;
+}
+
+.concierge-perk svg {
+  color: var(--color-gold-light);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Confirmation Ticket */
+.confirmation-ticket {
+  max-width: 720px;
+  margin: 0 auto;
+  background-color: var(--color-ivory);
+  border: 2px solid var(--color-gold);
+  padding: clamp(2rem, 5vw, 3.5rem);
+  text-align: center;
+  box-shadow: var(--shadow-elevated);
+  position: relative;
+}
+
+.confirmation-ticket::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(184, 146, 74, 0.35);
+  pointer-events: none;
+}
+
+.confirmation-ticket__icon {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  margin: 0 auto 1.25rem;
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+  border: 1px solid rgba(63, 107, 78, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.confirmation-ticket__ref {
+  display: inline-block;
+  margin: 1rem 0 1.75rem;
+  padding: 0.45rem 1.4rem;
+  background-color: var(--color-mahogany);
+  color: var(--color-gold-light);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  letter-spacing: 0.2em;
+  border: 1px solid var(--color-gold);
+}
+
+.confirmation-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  text-align: left;
+  padding: 1.5rem;
+  background-color: var(--color-cream);
+  border: 1px solid rgba(184, 146, 74, 0.28);
+  margin-bottom: 2rem;
+}
+
+.confirmation-grid__item span {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-walnut-muted);
+  margin-bottom: 0.2rem;
+}
+
+.confirmation-grid__item strong {
+  color: var(--color-espresso);
+  font-size: 0.96rem;
+}
+
+@media (max-width: 960px) {
+  .reservation-layout {
+    grid-template-columns: 1fr;
+  }
+  .concierge-card {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .confirmation-grid {
+    grid-template-columns: 1fr;
+  }
+}
