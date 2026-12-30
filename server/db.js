@@ -8,9 +8,9 @@ import { SEED_INQUIRIES, SEED_RESERVATIONS, SEED_USERS } from '../src/data/seedD
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.join(__dirname, 'data');
-const DB_PATH = path.join(DATA_DIR, 'royalkitchen.db');
+const DB_PATH = process.env.DB_PATH || path.join(DATA_DIR, 'royalkitchen.db');
 
-fs.mkdirSync(DATA_DIR, { recursive: true });
+fs.mkdirSync(path.dirname(DB_PATH), { recursive: true });
 
 export const db = new DatabaseSync(DB_PATH);
 

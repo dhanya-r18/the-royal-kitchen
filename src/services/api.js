@@ -3,6 +3,7 @@
    Uses Vite dev proxy (/api -> http://127.0.0.1:5000) in development.
    ========================================================================== */
 
+const API_BASE = (import.meta.env.VITE_API_URL || '/api').replace(/\/$/, '');
 const TOKEN_KEY = 'trk_token_v1';
 
 export function getStoredToken() {
@@ -29,7 +30,7 @@ async function request(path, { method = 'GET', body, auth = true } = {}) {
     if (token) headers.Authorization = `Bearer ${token}`;
   }
 
-  const res = await fetch(`/api${path}`, {
+  const res = await fetch(`${API_BASE}${path}`, {
     method,
     headers,
     body: body !== undefined ? JSON.stringify(body) : undefined,
